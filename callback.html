@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TikTok authorization</title><style>body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}h1{font-size:1.5rem}code{background:#eee;padding:2px 6px;border-radius:4px;word-break:break-all}.box{background:#f4f4f8;border-radius:8px;padding:1rem;margin:1rem 0}button{padding:.6rem 1rem;font-size:1rem}</style></head><body>
+<h1>TikTok authorization</h1>
+<div id="ok" class="box" hidden>
+<p>Authorization code (copy it into the Termux setup script):</p>
+<p><code id="code"></code></p>
+<button id="copy">Copy code</button>
+<p>State: <code id="state"></code></p>
+<p><b>Do not share this code with anyone.</b></p>
+</div>
+<div id="err" class="box" hidden><p id="errtxt"></p></div>
+<div id="none" class="box" hidden><p>No authorization code in the address. Start the login again from the setup script.</p></div>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var c=p.get('code'),e=p.get('error'),s=p.get('state')||'';
+  if(c){
+    document.getElementById('ok').hidden=false;
+    document.getElementById('code').textContent=c;
+    document.getElementById('state').textContent=s;
+    document.getElementById('copy').onclick=function(){
+      if(navigator.clipboard){navigator.clipboard.writeText(c).then(function(){document.getElementById('copy').textContent='Copied'});}
+    };
+    history.replaceState(null,'',location.pathname);
+  }else if(e){
+    document.getElementById('err').hidden=false;
+    document.getElementById('errtxt').textContent='Error: '+e+' '+(p.get('error_description')||'');
+  }else{document.getElementById('none').hidden=false;}
+})();
+</script></body></html>
